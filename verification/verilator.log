@@ -1,0 +1,21 @@
+x=0 fp19=00000 expected=00000 PASS
+x=1 fp19=1fc00 expected=1fc00 PASS
+x=2 fp19=20000 expected=20000 PASS
+x=3 fp19=20200 expected=20200 PASS
+x=4 fp19=20400 expected=20400 PASS
+x=5 fp19=20500 expected=20500 PASS
+x=6 fp19=20600 expected=20600 PASS
+x=7 fp19=20700 expected=20700 PASS
+x=-8 fp19=60800 expected=60800 PASS
+x=-7 fp19=60700 expected=60700 PASS
+x=-6 fp19=60600 expected=60600 PASS
+x=-5 fp19=60500 expected=60500 PASS
+x=-4 fp19=60400 expected=60400 PASS
+x=-3 fp19=60200 expected=60200 PASS
+x=-2 fp19=60000 expected=60000 PASS
+x=-1 fp19=5fc00 expected=5fc00 PASS
+PASS: all 16 inputs
+- /workspace/tb_int4_to_fp19.sv:30: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.54
+- Verilator: $finish at 16ns; walltime 0.000 s; speed 124.443 us/s
+- Verilator: cpu 0.000 s on 1 threads; allocated 2 MB

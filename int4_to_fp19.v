@@ -1,3 +1,4 @@
+`timescale 1ns/1ps
 module int4_to_fp19 (
     input  wire signed [3:0] x,
     output wire       [18:0] y

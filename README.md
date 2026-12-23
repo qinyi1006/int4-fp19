@@ -93,10 +93,22 @@ F[7:0] = 0
 - [`int4_to_fp19.v`](int4_to_fp19.v)：可综合的纯组合 Verilog 模块；输入 `signed [3:0] x`，输出 `[18:0] y`。
 - [`tb_int4_to_fp19.sv`](tb_int4_to_fp19.sv)：覆盖全部 16 种输入的自检测试平台。参考结果通过整数幅值、指数及小数字段独立计算，并逐项与 DUT 比较。
 - [`README.md`](README.md)：格式约定、设计推导、面积估计及运行说明。
+- [`verification/verilator.log`](verification/verilator.log)：Verilator 实际运行的逐输入比较日志。
 
-**当前验证状态：布尔方程已通过全部 16 种输入的穷举核对；尚未运行 HDL 仿真，也未进行目标工艺库综合。**
+**当前验证状态：布尔方程穷举核对及 Verilator 5.054 RTL 仿真均通过全部 16 种输入；尚未进行目标工艺库综合。**
 
-安装 Icarus Verilog 后，在仓库目录运行：
+使用 Verilator 5.x 编译并运行现有 SystemVerilog 测试平台：
+
+```sh
+verilator --binary --timing --top-module tb_int4_to_fp19 --Mdir obj_dir int4_to_fp19.v tb_int4_to_fp19.sv
+./obj_dir/Vtb_int4_to_fp19
+```
+
+本次使用 PyPI `verilator==5.54.0` 提供的 Verilator 5.054，命令入口为 `verilator-cli`，其参数与上述 `verilator` 相同。编译和仿真退出码均为 0，最终编译没有告警，未使用 `-Wno-fatal` 或禁用告警选项。测试平台每隔 1 ns 检查一个输入，在 16 ns 正常结束。
+
+为通过默认编译检查，RTL 补充了 `timescale 1ns/1ps` 声明，测试平台使用明确的 19 位字段拼接构造参考编码；转换布尔逻辑未改变。日志包含每个输入、实际输出和独立计算的参考编码，最终输出 `PASS: all 16 inputs`。这验证了有效二进制输入的 RTL 功能，不涉及物理时序、面积或完整的四态 `X/Z` 验证。
+
+也可安装 Icarus Verilog 后运行以下命令（本次未执行 Icarus）：
 
 ```sh
 iverilog -g2012 -s tb_int4_to_fp19 -o /tmp/int4_to_fp19_sim int4_to_fp19.v tb_int4_to_fp19.sv

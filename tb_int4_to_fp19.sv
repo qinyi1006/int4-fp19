@@ -19,12 +19,12 @@ module tb_int4_to_fp19;
                     k = k + 1;
                 exponent = 127 + k;
                 fraction = (magnitude - (1 << k)) << (10 - k);
-                expected = ((value < 0) ? 19'h40000 : 19'b0)
-                         | (exponent << 10) | fraction;
+                expected = {(value < 0), exponent[7:0], fraction[9:0]};
             end
             #1;
             if (y !== expected)
                 $fatal(1, "x=%0d got=%05h expected=%05h", value, y, expected);
+            $display("x=%0d fp19=%05h expected=%05h PASS", value, y, expected);
         end
         $display("PASS: all 16 inputs");
         $finish;
